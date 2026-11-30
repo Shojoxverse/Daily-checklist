@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a35"><link rel="manifest" href="manifest.webmanifest">
+<title>DailyPlan</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;color:#f4f4f6;background:#111214;color-scheme:dark;--text:#f4f4f6;--muted:#a1a2a8;--glass:rgba(255,255,255,.075);--stroke:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:22px 16px 42px;max-width:680px;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#34363b 0%,#1c1d20 38%,#111214 78%);background-attachment:fixed}
+.hero{position:relative;overflow:hidden;background:rgba(255,255,255,.075);backdrop-filter:blur(28px) saturate(140%);-webkit-backdrop-filter:blur(28px) saturate(140%);color:var(--text);padding:24px 22px 20px;border:1px solid rgba(255,255,255,.16);border-radius:27px;box-shadow:0 16px 42px #0005,inset 0 1px rgba(255,255,255,.16)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.09),transparent 48%,rgba(255,255,255,.025));pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}
+.brand{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#b8bac0;font-weight:700}
+h1{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;font-size:clamp(34px,8vw,42px);font-weight:650;letter-spacing:-1.5px;margin:7px 0 3px;color:#fff}
+#date{font-size:14px;color:#b4b5bb;margin-top:5px}
+#percent{width:70px;height:70px;flex:none;display:grid;place-items:center;border-radius:50%;font-size:20px;font-weight:650;color:#f5f5f7;background:conic-gradient(#e5e7eb var(--progress,0%),rgba(255,255,255,.12) 0);position:relative;isolation:isolate}
+#percent:before{content:"";position:absolute;inset:5px;border-radius:50%;background:#252629;border:1px solid rgba(255,255,255,.12);z-index:-1}
+.progress{height:6px;background:rgba(255,255,255,.12);border-radius:20px;overflow:hidden;margin:20px 0 9px;position:relative;z-index:1}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#cfd2d8,#fff);border-radius:20px;transition:width .65s cubic-bezier(.2,.8,.2,1)}
+#count{font-size:12px;color:#b9bac0;letter-spacing:.15px;position:relative;z-index:1}
+.toolbar{display:flex;gap:10px;margin:16px 0 12px;flex-wrap:wrap}
+button{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 16px;font-weight:600;font-size:13px;background:rgba(255,255,255,.075);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#f0f0f2;box-shadow:0 5px 18px #0002,inset 0 1px rgba(255,255,255,.08);transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,box-shadow .2s}
+button.primary{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.2);color:#fff}
+button:active{transform:scale(.97);background:rgba(255,255,255,.2)}
+#status{font-size:12px;color:#96989f;margin:0 3px 14px;line-height:1.5}
+.alert{display:none;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);color:#f0f0f2;padding:14px 15px;border-radius:16px;margin:12px 0;font-size:13px;backdrop-filter:blur(18px)}
+.alert strong{display:block;margin-bottom:4px;color:#fff}
+#tasks{display:flex;flex-direction:column;gap:9px}
+.task{position:relative;isolation:isolate;display:flex;align-items:center;gap:13px;padding:15px 15px;border:1px solid rgba(255,255,255,.105);border-radius:19px;background:rgba(255,255,255,.065);backdrop-filter:blur(24px) saturate(135%);-webkit-backdrop-filter:blur(24px) saturate(135%);box-shadow:0 7px 22px #0002,inset 0 1px rgba(255,255,255,.07);cursor:pointer;transform:scale(1);transition:transform .24s cubic-bezier(.2,.85,.25,1.2),background .24s,border-color .24s,box-shadow .24s; -webkit-tap-highlight-color:transparent;overflow:hidden}
+.task:before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:radial-gradient(circle at var(--touch-x,50%) var(--touch-y,50%),rgba(255,255,255,.17),transparent 46%);transition:opacity .18s}
+.task.touch-active{transform:scale(1.012);background:rgba(255,255,255,.105);border-color:rgba(255,255,255,.22);box-shadow:0 11px 28px #0004,inset 0 1px rgba(255,255,255,.13)}
+.task.touch-active:before{opacity:1}
+.task input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:1.6px solid rgba(255,255,255,.52);border-radius:50%;background:rgba(0,0,0,.12);flex:none;display:grid;place-content:center;cursor:pointer;transition:background .2s,border-color .2s,transform .28s cubic-bezier(.2,1.7,.4,1)}
+.task input:checked{background:#e7e8eb;border-color:#e7e8eb;transform:scale(1.08)}
+.task input:checked:after{content:"";width:9px;height:5px;border-left:2px solid #242528;border-bottom:2px solid #242528;transform:rotate(-45deg);margin-top:-2px;animation:checkmark .22s ease-out both}
+@keyframes checkmark{from{opacity:0;transform:rotate(-45deg) scale(.35)}to{opacity:1;transform:rotate(-45deg) scale(1)}}
+.task-main{flex:1;min-width:0;position:relative}
+.task-title{font-size:14px;font-weight:570;color:#f1f1f3;letter-spacing:.02px;transition:color .2s}
+.task-time{font-size:11px;color:#a5a6ad;margin-top:4px;transition:color .2s}
+.task.done{background:rgba(255,255,255,.105);border-color:rgba(255,255,255,.17)}
+.task.done .task-title{text-decoration:line-through;color:#9c9da3}
+.task.done .task-time{color:#85868d}
+.task.overdue{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.09)}
+.task.overdue .task-time{color:#dedee2;font-weight:650}
+.pill{font-size:10px;padding:5px 8px;border-radius:20px;background:rgba(255,255,255,.1);color:#e5e5e8;border:1px solid rgba(255,255,255,.12);white-space:nowrap}
+footer{font-size:11px;color:#777980;text-align:center;margin-top:24px;line-height:1.7}
+.overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;overflow:hidden;z-index:20;background:rgba(8,9,11,.68);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:1;transition:opacity 1.4s ease-out}
+.overlay.fade-out{opacity:0}
+.congrats-word{position:relative;z-index:3;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;font-size:clamp(38px,10vw,58px);font-weight:700;letter-spacing:-1.5px;text-shadow:0 4px 28px #fff2;animation:wordpop .65s cubic-bezier(.15,1.4,.4,1) both}
+@keyframes wordpop{from{opacity:0;transform:scale(.55);filter:blur(5px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+.confetti-piece{position:absolute;top:44%;left:50%;width:8px;height:15px;border-radius:3px;opacity:0;z-index:2;animation:burst 2s cubic-bezier(.12,.55,.35,1) forwards;animation-delay:var(--delay);transform:translate(-50%,-50%) rotate(0deg)}
+@keyframes burst{0%{opacity:1;transform:translate(-50%,-50%) rotate(0deg) scale(.4)}12%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--rot)) scale(1)}}
+.party-flash{position:absolute;left:50%;top:45%;width:12px;height:12px;border-radius:50%;background:#fff;transform:translate(-50%,-50%) scale(0);animation:flash .4s ease-out forwards}
+@keyframes flash{0%{opacity:.9;transform:translate(-50%,-50%) scale(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(13)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head>
+<body>
+<header class="hero"><div class="top"><div><div class="brand">Your daily dashboard</div><h1>DailyPlan</h1><div id="date"></div></div><div id="percent">0%</div></div><div class="progress"><div id="bar"></div></div><div id="count">0 completed</div></header>
+<div class="toolbar"><button class="primary" id="notify">Enable reminders</button><button id="reset">Reset today</button></div>
+<div id="status">Reminders work while this app is open. Allow notifications when asked.</div>
+<div class="alert" id="alert"><strong>Time is up for an unfinished task</strong><span id="alertText"></span></div>
+<div id="tasks"></div>
+<footer>Progress saves on this device · Checklist resets automatically each new day<br>Keep the app open to receive time-based reminders.</footer>
+<div class="overlay" id="celebration" aria-live="assertive"><div class="party-flash"></div><div class="congrats-word">Congratulations</div></div>
+<script>
+const groups=[
+{name:"Morning",items:[["Wake up","07:00"],["Morning exercise","07:15"],["Breakfast & get ready","08:15"]]},
+{name:"Study sessions",items:[["Physics","09:00"],["Maths","11:30"],["Chemistry","14:00"],["Practice / DPP","16:00"],["Backlog / weak topics","18:30"],["Revision","20:45"]]},
+{name:"Breaks & personal time",items:[["Lunch and rest","13:00"],["Play / gaming","17:00"],["Dinner","20:00"],["Relax and wind down","21:45"],["Sleep","23:30"]]}
+];
+const dayKey=()=>{let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+if(localStorage.getItem("dp-day")!==dayKey()){localStorage.setItem("dp-day",dayKey());localStorage.setItem("dp-done","{}");localStorage.setItem("dp-alerted","{}");localStorage.removeItem("dp-celebrated")}
+let done=JSON.parse(localStorage.getItem("dp-done")||"{}"),alerted=JSON.parse(localStorage.getItem("dp-alerted")||"{}");
+const root=document.getElementById("tasks");
+let touchStart=null,touchMoved=false,activeTouchRow=null,suppressSlideClick=false;
+function setTouchRow(row,x,y){if(activeTouchRow&&activeTouchRow!==row)activeTouchRow.classList.remove("touch-active");activeTouchRow=row||null;if(row){const r=row.getBoundingClientRect();row.style.setProperty("--touch-x",(x-r.left)+"px");row.style.setProperty("--touch-y",(y-r.top)+"px");row.classList.add("touch-active")}}
+root.addEventListener("pointerdown",e=>{const row=e.target.closest(".task");if(!row)return;touchStart={x:e.clientX,y:e.clientY,row};touchMoved=false;setTouchRow(row,e.clientX,e.clientY)},true);
+document.addEventListener("pointermove",e=>{if(!touchStart)return;const dx=e.clientX-touchStart.x,dy=e.clientY-touchStart.y;if(Math.hypot(dx,dy)>9)touchMoved=true;const el=document.elementFromPoint(e.clientX,e.clientY);const row=el&&el.closest?el.closest(".task"):null;if(row&&root.contains(row))setTouchRow(row,e.clientX,e.clientY);else setTouchRow(null,0,0)}, {passive:true});
+function finishTouch(){if(!touchStart)return;if(touchMoved)suppressSlideClick=true;touchStart=null;setTouchRow(null,0,0);if(suppressSlideClick)setTimeout(()=>{suppressSlideClick=false},450)}
+document.addEventListener("pointerup",finishTouch,{passive:true});
+document.addEventListener("pointercancel",finishTouch,{passive:true});
+root.addEventListener("click",e=>{if(suppressSlideClick){e.preventDefault();e.stopPropagation();suppressSlideClick=false}},true);
+let n=0;
+groups.flatMap(g=>g.items).forEach(([name,time])=>{const id=String(n++),row=document.createElement("label"),cb=document.createElement("input"),main=document.createElement("div"),title=document.createElement("div"),tm=document.createElement("div");row.className="task";cb.type="checkbox";cb.checked=!!done[id];title.className="task-title";title.textContent=name;tm.className="task-time";tm.textContent="Due "+time;main.className="task-main";main.append(title,tm);row.append(cb,main);if(cb.checked)row.classList.add("done");cb.addEventListener("change",()=>{done[id]=cb.checked;localStorage.setItem("dp-done",JSON.stringify(done));row.classList.toggle("done",cb.checked);checkReminders();update();checkAllComplete()});row.dataset.task=id;row.dataset.time=time;root.append(row)});
+function update(){let completed=Object.values(done).filter(Boolean).length,p=Math.round(completed/n*100);document.getElementById("percent").textContent=p+"%";document.getElementById("bar").style.width=p+"%";document.getElementById("count").textContent=completed+" of "+n+" tasks completed"}
+function launchConfetti(){const layer=document.getElementById("celebration");layer.innerHTML='<div class="party-flash"></div><div class="congrats-word">Congratulations</div>';const colors=["#6e9b80","#9bc2a4","#d9e8d9","#527563","#c3d8c6","#ffffff","#b5cdb9"];for(let i=0;i<72;i++){let a=(Math.PI*2*i)/72+(Math.random()-.5)*.25,dist=120+Math.random()*260;let p=document.createElement("i");p.className="confetti-piece";p.style.background=colors[i%colors.length];p.style.setProperty("--x",Math.cos(a)*dist+"px");p.style.setProperty("--y",Math.sin(a)*dist+"px");p.style.setProperty("--rot",(Math.random()*900-450)+"deg");p.style.setProperty("--delay",Math.random()*.16+"s");p.style.width=(5+Math.random()*7)+"px";p.style.height=(9+Math.random()*13)+"px";layer.append(p)}layer.classList.remove("fade-out");layer.style.display="flex";setTimeout(()=>{layer.classList.add("fade-out");setTimeout(()=>{layer.style.display="none";layer.classList.remove("fade-out")},1400)},2600)}
+function checkAllComplete(){let allDone=Array.from({length:n},(_,i)=>!!done[String(i)]).every(Boolean);if(allDone&&!localStorage.getItem("dp-celebrated")){localStorage.setItem("dp-celebrated","yes");launchConfetti()}}
+function checkReminders(){let now=new Date(),minutes=now.getHours()*60+now.getMinutes(),late=[];document.querySelectorAll(".task").forEach(row=>{let id=row.dataset.task,[h,m]=row.dataset.time.split(":").map(Number),due=h*60+m,isLate=minutes>=due&&!done[id];row.classList.toggle("overdue",isLate);let old=row.querySelector(".pill");if(old)old.remove();if(isLate){let p=document.createElement("span");p.className="pill";p.textContent="Overdue";row.append(p);late.push(row.querySelector(".task-title").textContent);if(!alerted[id]&&"Notification"in window&&Notification.permission==="granted"){new Notification("DailyPlan reminder",{body:row.querySelector(".task-title").textContent+" is due. Mark it complete when finished."});alerted[id]=true;localStorage.setItem("dp-alerted",JSON.stringify(alerted))}}});let box=document.getElementById("alert");box.style.display=late.length?"block":"none";document.getElementById("alertText").textContent=late.join(", ")+" — still not ticked."}
+document.getElementById("notify").onclick=async()=>{if(!("Notification"in window)){document.getElementById("status").textContent="Notifications are not supported here.";return}let p=await Notification.requestPermission();document.getElementById("status").textContent=p==="granted"?"Reminders enabled. Keep DailyPlan open for time-based alerts.":"Notifications not enabled. Overdue tasks will still be highlighted.";document.getElementById("notify").textContent=p==="granted"?"Reminders enabled":"Enable reminders";checkReminders()};
+document.getElementById("reset").onclick=()=>{if(confirm("Reset today's checklist?")){done={};alerted={};localStorage.setItem("dp-done","{}");localStorage.setItem("dp-alerted","{}");localStorage.removeItem("dp-celebrated");location.reload()}};
+document.getElementById("date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
+update();checkReminders();checkAllComplete();setInterval(checkReminders,30000);
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js");
+</script></body></html>
