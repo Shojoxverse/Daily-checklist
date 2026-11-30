@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="DailyPlan premium silver checklist icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#252a35"/><stop offset=".48" stop-color="#080a10"/><stop offset="1" stop-color="#171b25"/></linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset=".22" stop-color="#aeb9d0"/><stop offset=".48" stop-color="#f8fbff"/><stop offset=".72" stop-color="#69758d"/><stop offset="1" stop-color="#f4f7ff"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#77849c" stop-opacity=".55"/><stop offset=".45" stop-color="#171c29" stop-opacity=".78"/><stop offset="1" stop-color="#05070c" stop-opacity=".94"/></linearGradient>
+    <radialGradient id="shine" cx="35%" cy="15%" r="85%"><stop stop-color="#fff" stop-opacity=".42"/><stop offset=".5" stop-color="#aebbd6" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".65"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect x="18" y="18" width="476" height="476" rx="108" fill="#020308"/>
+  <rect x="22" y="22" width="468" height="468" rx="104" fill="url(#bg)" stroke="url(#silver)" stroke-width="5"/>
+  <rect x="29" y="29" width="454" height="454" rx="96" fill="url(#shine)" stroke="#dce5f8" stroke-opacity=".28" stroke-width="2"/>
+  <path d="M64 145 Q256 30 448 145" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3"/>
+  <!-- orbit -->
+  <path d="M54 332 C88 196 384 112 458 235 C505 316 354 426 116 421 C54 420 27 383 54 332Z" fill="none" stroke="url(#silver)" stroke-width="8" opacity=".88" filter="url(#glow)"/>
+  <path d="M53 333 C112 204 372 139 449 242" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="2"/>
+  <!-- clipboard -->
+  <g filter="url(#shadow)">
+    <rect x="104" y="143" width="296" height="292" rx="38" fill="url(#glass)" stroke="url(#silver)" stroke-width="8"/>
+    <rect x="112" y="151" width="280" height="276" rx="31" fill="url(#shine)" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
+    <rect x="194" y="128" width="116" height="43" rx="16" fill="url(#silver)" stroke="#f8fbff" stroke-width="3"/>
+    <rect x="211" y="139" width="82" height="13" rx="6" fill="#293143" opacity=".85"/>
+    <g stroke="url(#silver)" stroke-width="5" fill="#0b101a">
+      <rect x="139" y="207" width="55" height="55" rx="13"/><rect x="139" y="286" width="55" height="55" rx="13"/><rect x="139" y="365" width="55" height="48" rx="12"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+      <path d="M151 233 l13 13 24 -29"/><path d="M151 312 l13 13 24 -29"/><path d="M151 387 l13 13 24 -28"/>
+    </g>
+    <g fill="url(#silver)" opacity=".9"><rect x="218" y="218" width="133" height="14" rx="7"/><rect x="218" y="297" width="112" height="14" rx="7"/><rect x="218" y="375" width="93" height="14" rx="7"/></g>
+  </g>
+  <!-- crown -->
+  <g filter="url(#glow)" stroke="url(#silver)" stroke-width="7" stroke-linejoin="round">
+    <path d="M174 131 L158 75 L213 104 L256 48 L299 104 L354 75 L338 131 Q256 157 174 131Z" fill="url(#silver)"/>
+    <path d="M176 131 Q256 151 336 131 L330 147 Q256 167 182 147Z" fill="#7f8ba1" stroke-width="4"/>
+    <circle cx="158" cy="74" r="8" fill="#fff"/><circle cx="256" cy="47" r="9" fill="#fff"/><circle cx="354" cy="74" r="8" fill="#fff"/>
+    <path d="M245 91 L256 77 L267 91 L256 105Z" fill="#f9fbff" stroke-width="3"/>
+  </g>
+  <!-- check medallion -->
+  <g filter="url(#shadow)">
+    <circle cx="355" cy="337" r="83" fill="#080d18" stroke="url(#silver)" stroke-width="9"/>
+    <circle cx="355" cy="337" r="72" fill="url(#shine)" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+    <path d="M313 337 L342 366 L399 302" fill="none" stroke="url(#silver)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+    <path d="M313 334 L342 363 L399 299" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- sparkles -->
+  <g fill="#fff" filter="url(#glow)"><path d="M75 183 Q80 207 101 212 Q80 217 75 241 Q70 217 49 212 Q70 207 75 183Z"/><path d="M432 104 Q436 122 453 126 Q436 130 432 148 Q428 130 411 126 Q428 122 432 104Z"/><path d="M432 390 Q435 403 448 406 Q435 409 432 422 Q429 409 416 406 Q429 403 432 390Z"/></g>
+  </svg>
