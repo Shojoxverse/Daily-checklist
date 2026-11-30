@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172554">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Daily Routine</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#172033;background:#f4f6fb}
+*{box-sizing:border-box}body{margin:0;padding:20px;max-width:680px;margin:auto}
+header{background:#172554;color:white;padding:22px;border-radius:20px;margin-bottom:16px}
+h1{margin:0 0 5px;font-size:25px}header p{margin:0;opacity:.85}
+#date{font-size:13px;margin-top:12px;opacity:.8}
+.progress{height:9px;background:#dbe2f0;border-radius:20px;overflow:hidden;margin:12px 0 5px}
+#bar{height:100%;width:0;background:#22c55e;transition:width .2s}
+#count{font-size:13px;color:#536078}
+section{background:white;padding:16px;border-radius:16px;margin:12px 0;box-shadow:0 2px 10px #14213d0b}
+h2{font-size:16px;margin:0 0 12px}
+label{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #edf0f5}
+label:last-child{border:0}input{width:20px;height:20px;accent-color:#2563eb}
+.done span{text-decoration:line-through;color:#8b95a7}
+button{border:0;border-radius:12px;padding:12px 15px;background:#e4e9f3;color:#172033;font-weight:600}
+footer{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+small{color:#6b7280}
+</style>
+</head>
+<body>
+<header>
+<h1>Daily Routine</h1><p>Small steps, consistent days.</p>
+<div id="date"></div>
+<div class="progress"><div id="bar"></div></div>
+<div id="count">0 of 0 completed</div>
+</header>
+<div id="tasks"></div>
+<footer><button id="reset">Reset today</button><button id="all">Mark all complete</button></footer>
+<small>Your checklist saves on this device and resets automatically each new day.</small>
+<script>
+const groups=[
+["Morning","Wake up · 7:00 AM","Exercise · 7:15–8:15 AM","Breakfast and get ready · 8:15–9:00 AM"],
+["Study","Physics · 9:00–11:00 AM","Maths · 11:30 AM–1:00 PM","Chemistry · 2:00–3:30 PM","Practice / DPP · 4:00–5:00 PM","Backlog / weak topics · 6:30–8:00 PM","Revision · 8:45–9:45 PM"],
+["Breaks & personal time","Lunch and rest · 1:00–2:00 PM","Play / gaming · 5:00–6:00 PM","Dinner · 8:00–8:45 PM","Relax and wind down · 9:45–11:30 PM","Sleep · 11:30 PM"]
+];
+const today=()=>new Date().toLocaleDateString("en-CA");
+let day=localStorage.getItem("routine-day");
+if(day!==today()){localStorage.setItem("routine-day",today());localStorage.setItem("routine-done","{}")}
+document.getElementById("date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+let done=JSON.parse(localStorage.getItem("routine-done")||"{}");
+const tasks=document.getElementById("tasks");
+let idx=0;
+groups.forEach(([title,...items])=>{
+ const sec=document.createElement("section"),h=document.createElement("h2");h.textContent=title;sec.append(h);
+ items.forEach(item=>{
+  const id=String(idx++),lab=document.createElement("label"),cb=document.createElement("input"),sp=document.createElement("span");
+  cb.type="checkbox";cb.checked=!!done[id];sp.textContent=item;
+  if(cb.checked)lab.classList.add("done");
+  cb.addEventListener("change",()=>{done[id]=cb.checked;localStorage.setItem("routine-done",JSON.stringify(done));lab.classList.toggle("done",cb.checked);update()});
+  lab.append(cb,sp);sec.append(lab);
+ });tasks.append(sec);
+});
+function update(){let total=idx,completed=Object.values(done).filter(Boolean).length;document.getElementById("bar").style.width=(completed/total*100)+"%";document.getElementById("count").textContent=`${completed} of ${total} completed`}
+document.getElementById("reset").onclick=()=>{if(confirm("Reset today's checklist?")){done={};localStorage.setItem("routine-done","{}");location.reload()}};
+document.getElementById("all").onclick=()=>{done={};for(let i=0;i<idx;i++)done[i]=true;localStorage.setItem("routine-done",JSON.stringify(done));location.reload()};
+update();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js");
+</script>
+</body></html>
